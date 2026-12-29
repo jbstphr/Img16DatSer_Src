@@ -41,7 +41,7 @@ void CViewApp::CommandLineCheck() { // -- could assign W,H,Path:=Mask
     _tcsncpy( m_sPath, qCh, cSzPathMx ); m_nW = qW; m_nH = qH; }; // if CmdLine[0]<>quote
   m_sPath[cSzPathMx] = 0; m_sNam = VaU_Sfx( m_sPath, _T('\\') ); // if specific file then assign sNam<>nil 
   if (1) { TCHAR *qExt = VaU_Sfx( m_sNam, _T('.') ); // default_extension 
-    if (*qExt) _tcsncpy( gFilExtDef(), qExt, 3 ); gFilExtDef()[3] = 0; };
+    if (*qExt) _tcsncpy( gFilExtDef1(), qExt+1, 3 ); gFilExtDef1()[3] = 0; };
   if (!*m_sNam || VaU_Sfx(m_sNam,_T('*')) || VaU_Sfx(m_sNam,_T('?'))) m_sNam = NULL; }
 
 void CViewApp::PixelTypeTagSet( int ATag ) { switch (ATag) { // -- "=0":signed 16-bit, "=1":unsigned
